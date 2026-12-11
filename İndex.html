@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZAVÉ CUPS — Her yudumda zarafet.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #F6EFE6;
+      --bg-card: #EFE5D8;
+      --bg-soft: #FAF6F0;
+      --ink-dark: #2B1F17;
+      --ink-muted: #6A584B;
+      --espresso: #332419;
+      --espresso-deep: #181310;
+      --gold: #C99A45;
+      --gold-light: #E2BE78;
+      --gold-dark: #9B7127;
+      --border-soft: rgba(43, 31, 23, 0.12);
+      --border-gold: rgba(201, 154, 69, 0.42);
+      --shadow-soft: 0 18px 40px rgba(43, 31, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #FBF7F1 0%, var(--bg-cream) 55%, #EFE4D5 100%);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Üst Menü */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 239, 230, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 1.15rem;
+      color: var(--ink-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--espresso);
+      color: #FBF7F1;
+      border: 1px solid var(--gold-dark);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--espresso-deep);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--gold);
+      color: #1A130E;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero Alanı */
+    .hero {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 46px 24px 64px;
+      text-align: center;
+    }
+
+    .decor-arc {
+      position: absolute;
+      top: 18px;
+      width: 140px;
+      height: 440px;
+      border: 1.5px solid var(--gold-light);
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .decor-arc.left {
+      left: -30px;
+      border-left: none;
+      border-radius: 0 220px 220px 0;
+    }
+
+    .decor-arc.right {
+      right: -30px;
+      border-right: none;
+      border-radius: 220px 0 0 220px;
+    }
+
+    .star-spark {
+      display: inline-block;
+      color: var(--ink-dark);
+    }
+
+    .star-spark.gold {
+      color: var(--gold);
+    }
+
+    .hero-brand-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(3.1rem, 8vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: 0.08em;
+      color: var(--ink-dark);
+      margin-top: 6px;
+    }
+
+    .hero-subbrand {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.85rem;
+      letter-spacing: 0.42em;
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .hero-subbrand::before,
+    .hero-subbrand::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(43, 31, 23, 0.45);
+    }
+
+    .hero-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 600;
+      color: var(--ink-dark);
+      margin-top: 16px;
+      line-height: 1.15;
+    }
+
+    .script-underline {
+      width: 190px;
+      height: 18px;
+      margin: 2px auto 0;
+      display: block;
+    }
+
+    /* 4 Özellik İkonu */
+    .features-strip {
+      max-width: 780px;
+      margin: 26px auto 34px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .feature-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .feature-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 12%;
+      height: 76%;
+      width: 1px;
+      background: rgba(43, 31, 23, 0.25);
+    }
+
+    /* Vitrin Sahnesi (Sol Siyah, Orta Krem + Taş Altlık, Sağ Oluklu Krem) */
+    .showcase-stage {
+      position: relative;
+      max-width: 980px;
+      margin: 12px auto 30px;
+      padding: 24px 16px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1.18fr 1fr;
+      align-items: end;
+      gap: 18px;
+    }
+
+    .cup-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 252, 247, 0.72) 0%, rgba(239, 229, 216, 0.85) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 24px 18px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, border-color 0.28s ease;
+      cursor: pointer;
+    }
+
+    .cup-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold);
+    }
+
+    .cup-card.center {
+      transform: translateY(-10px);
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(244, 235, 222, 0.95) 100%);
+      border-color: var(--border-gold);
+    }
+
+    .cup-card.center:hover {
+      transform: translateY(-16px);
+    }
+
+    .cup-visual {
+      width: 100%;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cup-visual.tall {
+      height: 245px;
+    }
+
+    .cup-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cup-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .cup-tag {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .cup-price-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cup-price {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+    }
+
+    .mini-add-btn {
+      background: var(--espresso);
+      color: #FBF7F1;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-add-btn:hover {
+      background: var(--gold);
+      color: #1B140E;
+    }
+
+    /* Şimdi Keşfet Butonu & Sosyal */
+    .cta-wrap {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .discover-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #3C2B1E 0%, #261B12 100%);
+      color: #FBF7F1;
+      border: 1px solid rgba(226, 190, 120, 0.55);
+      padding: 13px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(38, 27, 18, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .discover-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px rgba(38, 27, 18, 0.28);
+    }
+
+    .social-row {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+
+    .social-row::before,
+    .social-row::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(43, 31, 23, 0.35);
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ig-link:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Koleksiyon Bölümü */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-top: 6px;
+    }
+
+    .section-desc {
+      max-width: 580px;
+      margin: 10px auto 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: var(--bg-soft);
+      color: var(--ink-dark);
+      border: 1px solid var(--border-soft);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--espresso);
+      color: #FBF7F1;
+      border-color: var(--gold);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(43, 31, 23, 0.05);
+    }
+
+    .product-thumb {
+      background: linear-gradient(180deg, #FBF7F1 0%, #EFE4D5 100%);
+      border-radius: 16px;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .product-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .product-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .add-btn {
+      background: var(--espresso);
+      color: #FBF7F1;
+      border: 1px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      color: #1A130E;
+    }
+
+    /* Marka & Sipariş Kutusu */
+    .story-box {
+      background: linear-gradient(135deg, #2B1F17 0%, #1B140E 100%);
+      color: #FBF7F1;
+      border: 1px solid var(--border-gold);
+      border-radius: 28px;
+      padding: 40px 32px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .story-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      margin-top: 6px;
+    }
+
+    .story-box p {
+      color: rgba(251, 247, 241, 0.82);
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .order-form {
+      background: rgba(246, 239, 230, 0.08);
+      border: 1px solid rgba(226, 190, 120, 0.3);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-form label {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .order-form input,
+    .order-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(24, 19, 16, 0.75);
+      color: #FBF7F1;
+      font-size: 0.9rem;
+    }
+
+    .submit-gold-btn {
+      margin-top: 4px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      color: #1A130E;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .form-feedback {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      min-height: 20px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    /* Sepet Çekmecesi */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 10, 0.55);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-cream);
+      height: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--border-gold);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .drawer-head h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      color: var(--ink-dark);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer-foot {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+      .features-strip {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .feature-item::after {
+        display: none;
+      }
+      .showcase-stage {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+      }
+      .cup-card.center {
+        transform: none;
+      }
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+      .story-box {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Üst Menü -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand-mini">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.9 9.1L24 12L14.9 14.9L12 24L9.1 14.9L0 12L9.1 9.1L12 0Z" />
+        </svg>
+        <span>ZAVÉ CUPS</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#vitrin">Vitrin</a>
+        <a href="#koleksiyon">Kupalar</a>
+        <a href="#siparis">Özel Sipariş</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="openCartBtn" type="button">
+          <span>Sepet</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & 3 Bardak Vitrini -->
+  <section class="hero" id="vitrin">
+    <div class="decor-arc left"></div>
+    <div class="decor-arc right"></div>
+
+    <div class="hero-brand-wrap">
+      <svg class="star-spark" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
+      </svg>
+      <h1 class="hero-title">ZAVÉ</h1>
+      <div class="hero-subbrand">CUPS</div>
+    </div>
+
+    <p class="hero-script">Her yudumda zarafet.</p>
+    <svg class="script-underline" viewBox="0 0 200 22" fill="none" aria-hidden="true">
+      <path d="M10 12C68 5 135 5 190 11" stroke="#2B1F17" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M168 11C174 7 180 4 184 5C187 6 184 11 180 12C185 12 189 15 186 18C183 20 177 16 173 12" stroke="#2B1F17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+
+    <!-- 4 Özellik -->
+    <div class="features-strip">
+      <div class="feature-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M6 3h12l4 6-10 12L2 9l4-6z" />
+          <path d="M2 9h20M12 21L8 9l4-6 4 6-4 12z" />
+        </svg>
+        <span>Şık Tasarım</span>
+      </div>
+      <div class="feature-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 3l8 3.5v5.5c0 5-3.4 9.3-8 10.8-4.6-1.5-8-5.8-8-10.8V6.5L12 3z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <span>Güvenli Alışveriş</span>
+      </div>
+      <div class="feature-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M1 7h13v9H1zM14 10h4l3 3v3h-7v-6z" />
+          <circle cx="6" cy="17" r="2" />
+          <circle cx="17" cy="17" r="2" />
+        </svg>
+        <span>Hızlı Teslimat</span>
+      </div>
+      <div class="feature-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M3 18l2-9 5 4 2-6 2 6 5-4 2 9H3z" />
+          <path d="M4 20h16" />
+        </svg>
+        <span>Zarif Detaylar</span>
+      </div>
+    </div>
+
+    <!-- Üç Kupa Modeli: Sol Gece Siyahı, Orta Klasik Krem (Taş Altlıklı), Sağ Oluklu Krem -->
+    <div class="showcase-stage">
+      <!-- Sol: Gece Siyahı Kupa -->
+      <article class="cup-card" onclick="addToCart('noir-classic')">
+        <div class="cup-visual">
+          <svg width="190"
